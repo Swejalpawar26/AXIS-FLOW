@@ -195,27 +195,34 @@
 
     </style>
 </head>
-<body class="font-body-md text-body-md bg-background">
+<body id="home" class="font-body-md text-body-md bg-background">
 <!-- Navigation -->
 <nav class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-md border-b border-outline-variant/30 shadow-sm transition-all duration-300 h-16">
 <div class="max-w-[1200px] mx-auto px-margin-desktop h-full flex justify-between items-center">
 <div class="flex items-center gap-2">
+<a href="#home" class="flex items-center gap-2">
 <img alt="AxisFlow Logo" class="h-8 w-auto" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAVs_SuLc1vnxmnqpQYDNMOG68dcvRRy_3ez4iQ-2gJKQiAWYcpCpFZGYYR4LsMb8cydcjqZ4i5UjW6_B5kczbkmur_lQ6PjasImn_FHm4SpwD9yHvDX8wSf800fvD3r3FzeqF9NwAJ_sCSd4P8OVnmGqoHXbZB16Vtusjoh-bs573-1bjiTwW-JZGxhWs4wyfNz7g5bbzz42AN3E11aOGKqzQyoFb5yZ-o0j7c4dTavGjlZ43cCS4PX0qoLI5eXZcc_Yg1746zseE"/>
 <span class="font-headline-md text-headline-md tracking-tighter text-on-surface">AxisFlow</span>
+</a>
 </div>
 <div class="hidden md:flex items-center gap-8">
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors" href="#home">Home</a>
 <a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors" href="#features">Features</a>
 <a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors" href="#screens">Screenshots</a>
 <a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors" href="#how">How it Works</a>
 <a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors" href="#faq">FAQ</a>
 </div>
-<div class="flex items-center gap-4">
-<a href="assets/axisflow-v2.apk" download class="bg-primary-container text-on-primary-container px-6 py-2 rounded-full font-label-sm text-label-sm hover:opacity-90 active:scale-95 transition-all shadow-sm inline-flex items-center justify-center">
-                    Download the App
-                </a>
-<button class="md:hidden text-on-surface">
+<div class="relative flex items-center gap-4">
+<button id="mobile-menu-button" class="md:hidden text-on-surface" aria-expanded="false" aria-controls="mobile-menu">
 <span class="material-symbols-outlined">menu</span>
 </button>
+<div id="mobile-menu" class="hidden absolute right-0 top-full mt-3 w-[220px] rounded-3xl border border-outline-variant bg-surface/95 backdrop-blur-xl shadow-2xl py-4 md:hidden">
+<a class="block px-6 py-3 text-label-sm text-on-surface-variant hover:text-primary hover:bg-surface-container transition-colors" href="#home">Home</a>
+<a class="block px-6 py-3 text-label-sm text-on-surface-variant hover:text-primary hover:bg-surface-container transition-colors" href="#features">Features</a>
+<a class="block px-6 py-3 text-label-sm text-on-surface-variant hover:text-primary hover:bg-surface-container transition-colors" href="#screens">Screenshots</a>
+<a class="block px-6 py-3 text-label-sm text-on-surface-variant hover:text-primary hover:bg-surface-container transition-colors" href="#how">How it Works</a>
+<a class="block px-6 py-3 text-label-sm text-on-surface-variant hover:text-primary hover:bg-surface-container transition-colors" href="#faq">FAQ</a>
+</div>
 </div>
 </div>
 </nav>
@@ -372,7 +379,7 @@
 <h2 class="font-display-lg text-display-lg-mobile text-on-surface mb-4">Designed for Focus</h2>
 <p class="text-on-surface-variant max-w-2xl mx-auto">Every screen is meticulously crafted to surface the most important information while hiding the unnecessary clutter.</p>
 </div>
-<div class="flex gap-8 overflow-x-auto pb-12 px-margin-desktop no-scrollbar snap-x reveal delay-100">
+<div id="focus-carousel" class="flex gap-8 overflow-x-auto pb-12 px-margin-desktop no-scrollbar snap-x reveal delay-100">
 <div class="snap-center shrink-0 w-[80%] md:w-[600px] aspect-video rounded-3xl overflow-hidden border border-outline-variant bg-on-surface shadow-2xl">
 <img alt="Dashboard Interface" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDJI35t5yoo0JAkAxSV1MeFNXB23GMtfwWYhHtbGLJ0vbqgmPvoAGMvow_uZ41EHn21uBP7T7exgRp-sAjPOhWazy6B4c3KoySmeiiPnjMXFNG6vHoRz0CKnqkByYQ9cKwmHs-G6rUadVR1ImScpUQqD2OYGbfjt2k4ntKBua4WNHbbYsmCl6XVlvBVUzlieQtO3qeI2O3RZ9hf49IdamoOUFjrKp--NDcVikeOE5ra5rw8fo12xTgMosE3Du8skZMaJt5OZWH49kY"/>
 </div>
@@ -437,7 +444,8 @@
 <div class="text-center mb-12 reveal">
 <h2 class="font-headline-md text-headline-md text-on-surface">The AxisFlow Advantage</h2>
 </div>
-<div class="overflow-hidden rounded-3xl border border-outline-variant bg-surface reveal">
+<div class="space-y-6 reveal">
+<div class="hidden md:block overflow-hidden rounded-3xl border border-outline-variant bg-surface">
 <table class="w-full border-collapse">
 <thead>
 <tr class="bg-surface-container-highest">
@@ -470,6 +478,73 @@
 </tbody>
 </table>
 </div>
+<div class="grid gap-4 md:hidden">
+<div class="rounded-3xl border border-outline-variant bg-surface p-6">
+<div class="mb-4">
+<p class="text-label-xs uppercase tracking-[0.24em] text-on-surface-variant mb-2">Feature</p>
+<p class="font-semibold text-on-surface">Privacy &amp; Tracking</p>
+</div>
+<div class="grid gap-3 sm:grid-cols-2">
+<div>
+<p class="text-label-xs uppercase tracking-[0.24em] text-on-surface-variant mb-1">Other Apps</p>
+<p class="text-on-surface-variant/70">Data sold for ads</p>
+</div>
+<div>
+<p class="text-label-xs uppercase tracking-[0.24em] text-primary mb-1">AxisFlow</p>
+<p class="font-bold text-primary">Private-by-design</p>
+</div>
+</div>
+</div>
+<div class="rounded-3xl border border-outline-variant bg-surface p-6">
+<div class="mb-4">
+<p class="text-label-xs uppercase tracking-[0.24em] text-on-surface-variant mb-2">Feature</p>
+<p class="font-semibold text-on-surface">AI Intelligence</p>
+</div>
+<div class="grid gap-3 sm:grid-cols-2">
+<div>
+<p class="text-label-xs uppercase tracking-[0.24em] text-on-surface-variant mb-1">Other Apps</p>
+<p class="text-on-surface-variant/70">Basic labels</p>
+</div>
+<div>
+<p class="text-label-xs uppercase tracking-[0.24em] text-primary mb-1">AxisFlow</p>
+<p class="font-bold text-primary">Predictive insights</p>
+</div>
+</div>
+</div>
+<div class="rounded-3xl border border-outline-variant bg-surface p-6">
+<div class="mb-4">
+<p class="text-label-xs uppercase tracking-[0.24em] text-on-surface-variant mb-2">Feature</p>
+<p class="font-semibold text-on-surface">Interface Speed</p>
+</div>
+<div class="grid gap-3 sm:grid-cols-2">
+<div>
+<p class="text-label-xs uppercase tracking-[0.24em] text-on-surface-variant mb-1">Other Apps</p>
+<p class="text-on-surface-variant/70">Laggy web-view</p>
+</div>
+<div>
+<p class="text-label-xs uppercase tracking-[0.24em] text-primary mb-1">AxisFlow</p>
+<p class="font-bold text-primary">Zero-latency Native</p>
+</div>
+</div>
+</div>
+<div class="rounded-3xl border border-outline-variant bg-surface p-6">
+<div class="mb-4">
+<p class="text-label-xs uppercase tracking-[0.24em] text-on-surface-variant mb-2">Feature</p>
+<p class="font-semibold text-on-surface">Support</p>
+</div>
+<div class="grid gap-3 sm:grid-cols-2">
+<div>
+<p class="text-label-xs uppercase tracking-[0.24em] text-on-surface-variant mb-1">Other Apps</p>
+<p class="text-on-surface-variant/70">Generic chat bots</p>
+</div>
+<div>
+<p class="text-label-xs uppercase tracking-[0.24em] text-primary mb-1">AxisFlow</p>
+<p class="font-bold text-primary">Priority concierge</p>
+</div>
+</div>
+</div>
+</div>
+</div>
 </div>
 </section>
 <!-- Testimonials -->
@@ -486,7 +561,7 @@
 <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
 <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
 <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
-<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 0;">star</span>
 </div>
 <p class="font-body-md text-on-surface mb-8">"Finally a finance app that doesn't look like it was built in 2005. The AI insights alone saved me ₹400 in the first month."</p>
 <div class="flex items-center gap-4">
@@ -692,7 +767,69 @@
                 document.querySelector(this.getAttribute('href')).scrollIntoView({
                     behavior: 'smooth'
                 });
+                const mobileMenu = document.getElementById('mobile-menu');
+                const menuButton = document.getElementById('mobile-menu-button');
+                if (mobileMenu && menuButton && !mobileMenu.classList.contains('hidden')) {
+                    mobileMenu.classList.add('hidden');
+                    menuButton.setAttribute('aria-expanded', 'false');
+                }
             });
         });
+
+        // Auto-scroll for focus cards
+        const focusCarousel = document.getElementById('focus-carousel');
+        if (focusCarousel) {
+            const cardWidth = focusCarousel.querySelector('[class*="w-[80%]"]').offsetWidth + 32;
+            let focusInterval = null;
+
+            const startFocusScroll = () => {
+                focusInterval = setInterval(() => {
+                    focusCarousel.scrollBy({ left: cardWidth, behavior: 'smooth' });
+                    if (focusCarousel.scrollLeft + focusCarousel.offsetWidth >= focusCarousel.scrollWidth - 10) {
+                        focusCarousel.scrollTo({ left: 0, behavior: 'smooth' });
+                    }
+                }, 3500);
+            };
+
+            const stopFocusScroll = () => {
+                if (focusInterval) {
+                    clearInterval(focusInterval);
+                    focusInterval = null;
+                }
+            };
+
+            focusCarousel.addEventListener('mouseenter', stopFocusScroll);
+            focusCarousel.addEventListener('mouseleave', startFocusScroll);
+            focusCarousel.addEventListener('touchstart', stopFocusScroll, { passive: true });
+            focusCarousel.addEventListener('touchend', startFocusScroll);
+            startFocusScroll();
+        }
+
+        // Mobile menu toggle
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        if (mobileMenuButton && mobileMenu) {
+            mobileMenuButton.addEventListener('click', () => {
+                const isOpen = !mobileMenu.classList.contains('hidden');
+                mobileMenu.classList.toggle('hidden', isOpen);
+                mobileMenuButton.setAttribute('aria-expanded', String(!isOpen));
+            });
+
+            document.addEventListener('click', (event) => {
+                const target = event.target;
+                if (!mobileMenu.contains(target) && !mobileMenuButton.contains(target) && !mobileMenu.classList.contains('hidden')) {
+                    mobileMenu.classList.add('hidden');
+                    mobileMenuButton.setAttribute('aria-expanded', 'false');
+                }
+            });
+
+            document.addEventListener('keydown', (event) => {
+                if (event.key === 'Escape' && !mobileMenu.classList.contains('hidden')) {
+                    mobileMenu.classList.add('hidden');
+                    mobileMenuButton.setAttribute('aria-expanded', 'false');
+                }
+            });
+        }
     </script>
 </body></html>
