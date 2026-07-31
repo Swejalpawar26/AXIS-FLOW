@@ -581,7 +581,7 @@
 <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-10 reveal">
 <div>
 <h2 class="font-display-lg text-display-lg-mobile text-on-surface mb-2">Loved by Modern Investors</h2>
-<p class="text-on-surface-variant">Over 10,000+ users have simplified their wealth.</p>
+<p class="text-on-surface-variant">Over 10+ users have simplified their wealth.</p>
 </div>
 <button id="show-review-form" class="bg-surface-container-highest text-on-surface px-5 py-3 rounded-full font-label-sm hover:bg-surface-container transition-all">Add your review</button>
 </div>
@@ -769,10 +769,6 @@
 </div>
 </footer>
 <script>
-        const REVIEW_DB_NAME = 'axisflow-reviews-db';
-        const REVIEW_DB_VERSION = 1;
-        const REVIEW_STORE_NAME = 'reviews';
-
         function setReviewStatus(message, tone = 'neutral') {
             const status = document.getElementById('review-status');
             if (!status) return;
@@ -789,57 +785,38 @@
             }
         }
 
-        function openReviewsDatabase() {
-            return new Promise((resolve, reject) => {
-                if (!('indexedDB' in window)) {
-                    reject(new Error('IndexedDB is not supported in this browser.'));
-                    return;
-                }
-
-                const request = window.indexedDB.open(REVIEW_DB_NAME, REVIEW_DB_VERSION);
-
-                request.onupgradeneeded = () => {
-                    const db = request.result;
-                    if (!db.objectStoreNames.contains(REVIEW_STORE_NAME)) {
-                        const store = db.createObjectStore(REVIEW_STORE_NAME, {
-                            keyPath: 'id',
-                            autoIncrement: true,
-                        });
-                        store.createIndex('createdAt', 'createdAt');
-                    }
-                };
-
-                request.onsuccess = () => resolve(request.result);
-                request.onerror = () => reject(request.error);
+        async function readReviewsFromApi() {
+            const response = await fetch('api/reviews.php', {
+                method: 'GET',
+                headers: {
+                    'Accept': 'application/json',
+                },
             });
+
+            const payload = await response.json();
+            if (!payload.success) {
+                throw new Error(payload.message || 'Unable to fetch reviews.');
+            }
+
+            return (payload.reviews || []).slice(0, 8);
         }
 
-        async function readReviewsFromDb() {
-            const db = await openReviewsDatabase();
-            return new Promise((resolve, reject) => {
-                const transaction = db.transaction(REVIEW_STORE_NAME, 'readonly');
-                const store = transaction.objectStore(REVIEW_STORE_NAME);
-                const request = store.getAll();
-
-                request.onsuccess = () => {
-                    const reviews = request.result || [];
-                    reviews.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
-                    resolve(reviews.slice(0, 8));
-                };
-                request.onerror = () => reject(request.error);
+        async function writeReviewToApi(review) {
+            const response = await fetch('api/reviews.php', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json',
+                },
+                body: JSON.stringify(review),
             });
-        }
 
-        async function writeReviewToDb(review) {
-            const db = await openReviewsDatabase();
-            return new Promise((resolve, reject) => {
-                const transaction = db.transaction(REVIEW_STORE_NAME, 'readwrite');
-                const store = transaction.objectStore(REVIEW_STORE_NAME);
-                const request = store.add(review);
+            const payload = await response.json();
+            if (!payload.success) {
+                throw new Error(payload.message || 'Unable to save the review.');
+            }
 
-                request.onsuccess = () => resolve();
-                request.onerror = () => reject(request.error);
-            });
+            return payload.review;
         }
 
         async function renderReviews() {
@@ -850,7 +827,7 @@
             existingCards.forEach((card) => card.remove());
 
             try {
-                const reviews = await readReviewsFromDb();
+                const reviews = await readReviewsFromApi();
 
                 reviews.forEach((review) => {
                     const card = document.createElement('div');
@@ -908,11 +885,10 @@
             setReviewStatus('Saving your review...', 'neutral');
 
             try {
-                await writeReviewToDb({
+                await writeReviewToApi({
                     name,
                     rating,
                     text,
-                    createdAt: new Date().toISOString(),
                 });
 
                 form.reset();
