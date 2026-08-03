@@ -1,0 +1,16 @@
+// Shared constants (de-duplicated — the logo URL previously appeared twice).
+
+export const LOGO_URL =
+  'https://lh3.googleusercontent.com/aida-public/AB6AXuAVs_SuLc1vnxmnqpQYDNMOG68dcvRRy_3ez4iQ-2gJKQiAWYcpCpFZGYYR4LsMb8cydcjqZ4i5UjW6_B5kczbkmur_lQ6PjasImn_FHm4SpwD9yHvDX8wSf800fvD3r3FzeqF9NwAJ_sCSd4P8OVnmGqoHXbZB16Vtusjoh-bs573-1bjiTwW-JZGxhWs4wyfNz7g5bbzz42AN3E11aOGKqzQyoFb5yZ-o0j7c4dTavGjlZ43cCS4PX0qoLI5eXZcc_Yg1746zseE';
+
+export const SCREENSHOT_URLS = {
+  dashboard:
+    'https://lh3.googleusercontent.com/aida-public/AB6AXuDJI35t5yoo0JAkAxSV1MeFNXB23GMtfwWYhHtbGLJ0vbqgmPvoAGMvow_uZ41EHn21uBP7T7exgRp-sAjPOhWazy6B4c3KoySmeiiPnjMXFNG6vHoRz0CKnqkByYQ9cKwmHs-G6rUadVR1ImScpUQqD2OYGbfjt2k4ntKBua4WNHbbYsmCl6XVlvBVUzlieQtO3qeI2O3RZ9hf49IdamoOUFjrKp--NDcVikeOE5ra5rw8fo12xTgMosE3Du8skZMaJt5OZWH49kY',
+  analytics:
+    'https://lh3.googleusercontent.com/aida-public/AB6AXuBzKA3QMHVnEsSIA5EnKaSnwj1U3JbOfegEURSyJR7b0W-Q-Yx3yGOC8nb6Dt4zKfJn3UUw6-1BHVQBy-d2XZXs22d_r6QJOdl0RoPyxahhBrsUewPS_WaHDSvKftAOi4DAz7zYQyU6dGB4aVIqDR1AkA5F45H8QiHqT2IU01IgXtQ8HjdFdEV-lyABzdDmjNWIZcVDI211Q-5MOsaG1ioIbiVez-d_Hum1A7920iSn7AgTlkHhL5gImVRd4MsWh1l7dBNaRx4k8JE',
+  mobile:
+    'https://lh3.googleusercontent.com/aida-public/AB6AXuD8lf6aV0Vl9N2QgQiD6W7SsdLnwVN8opAJBOwe1KqwE3KNrxrcWiA_D_fftW4aMEmHWOvRpvAiWZjnCUt20oGnWrXRzaoG9izxr1B7Pj5JCiYLaYT3y4MIvaGCA2nIKxT0j9rdZWcJubniRLYScNBb9pQCaQ1U8Gur6Ngk1oGs72Gj0ohhafpG6x20f2DX13duSL5eRkV4Otp77rNUU82bPXfgzgy3lH2puQrvV1lIfVpVIo95BmFzEpfu0HYqWKbUsKcsct_JsC4',
+};
+
+// Relative path used by the <a download> link in the hero (served from /public).
+export const APK_PATH = 'assets/axisflow-v2.apk';
