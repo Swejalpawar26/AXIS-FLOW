@@ -1,12 +1,11 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { fetchReviews, insertReview } from './lib/supabase';
+import slide1 from '../assets/slide1.jpeg';
+import slide2 from '../assets/slide2.jpeg';
+import slide3 from '../assets/slide3.jpeg';
+import slide4 from '../assets/slide4.jpeg';
 
-const heroSlides = [
-  'assets/slide1.jpeg',
-  'assets/slide2.jpeg',
-  'assets/slide3.jpeg',
-  'assets/slide4.jpeg',
-];
+const heroSlides = [slide1, slide2, slide3, slide4];
 
 const defaultReviews = [];
 
