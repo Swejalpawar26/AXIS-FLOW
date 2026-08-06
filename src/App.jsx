@@ -594,7 +594,7 @@ export default function App() {
                 <h3 className="font-headline-md text-headline-md text-on-surface mb-3">Need help fast?</h3>
                 <p className="text-on-surface-variant">Email us directly and we will get back to you with simple answers soon.</p>
               </div>
-              <a href="mailto:chinmaykolte09@gmail.com?subject=AxisFlow%20Support" className="inline-flex items-center justify-center rounded-full bg-primary px-6 py-3 text-on-primary font-label-sm hover:scale-105 transition-all">Contact support</a>
+              <a href="mailto:axisflow.support@gmail.com?subject=AxisFlow%20Support" className="inline-flex items-center justify-center rounded-full bg-primary px-6 py-3 text-on-primary font-label-sm hover:scale-105 transition-all">Contact support</a>
             </div>
           </div>
         </div>
@@ -639,7 +639,7 @@ export default function App() {
               <div className="flex flex-col sm:flex-row justify-center gap-6">
                 <button className="bg-primary text-on-primary px-10 py-5 rounded-2xl font-label-sm text-label-sm hover:scale-105 active:scale-95 transition-all shadow-2xl">Download AxisFlow</button>
                 <a
-                  href="mailto:chinmaykolte09@gmail.com?subject=Request%20a%20Test%20App"
+                  href="mailto:axisflow.support@gmail.com?subject=Request%20a%20Test%20App"
                   className="bg-white/10 text-white border border-white/20 px-10 py-5 rounded-2xl font-label-sm text-label-sm hover:bg-white/20 transition-all text-center"
                 >
                   Request Test App
